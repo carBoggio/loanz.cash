@@ -1,0 +1,21 @@
+{
+  "name": "@satoshiloan/keeper",
+  "version": "1.0.0",
+  "description": "SatoshiLoan keeper bot — monitors and executes protocol operations",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0",
+    "winston": "^3.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
