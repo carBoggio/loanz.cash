@@ -12,7 +12,7 @@ const ConnectButton = dynamic(
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "SatoshiLoan — Cross-Chain Lending",
+  title: "Loanz.cash — Cross-Chain Lending",
   description: "Borrow USDC using RBTC insurance. Cross-chain lending on BSC + Rootstock.",
 };
 
@@ -28,7 +28,7 @@ export default function RootLayout({
           <nav className="border-b border-gray-800 px-6 py-4">
             <div className="mx-auto flex max-w-6xl items-center justify-between">
               <a href="/" className="text-xl font-bold text-white">
-                SatoshiLoan
+                Loanz.cash
               </a>
               <div className="flex items-center gap-6 text-sm text-gray-400">
                 <a href="/dashboard" className="hover:text-white transition">Dashboard</a>

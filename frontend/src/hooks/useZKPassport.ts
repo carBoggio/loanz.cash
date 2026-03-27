@@ -49,7 +49,7 @@ export function useZKPassport() {
       const zkPassport = new ZKPassport();
 
       const queryBuilder = await zkPassport.request({
-        name: "SatoshiLoan",
+        name: "Loanz.cash",
         logo: "https://loanz.cash/logo.png",
         purpose: "Verify you are 18+ to use the lending protocol",
       });
@@ -71,16 +71,6 @@ export function useZKPassport() {
       onRequestReceived(() => setStatus("waiting"));
       onGeneratingProof(() => setStatus("generating"));
 
-      onReject(() => {
-        setStatus("error");
-        setError("Verification rejected by user");
-      });
-
-      onSdkError((err: string) => {
-        setStatus("error");
-        setError(err || "ZK Passport error");
-      });
-
       // Collect proof data when generated
       let proofBytes: `0x${string}` = "0x";
       let vkeyHash: `0x${string}` = "0x";
@@ -92,14 +82,22 @@ export function useZKPassport() {
         vkeyHash = (vk.startsWith("0x") ? vk : `0x${vk}`) as `0x${string}`;
       });
 
-      // Wait for final result
+      // Wait for final result (or rejection/error)
       const result = await new Promise<{
         uniqueIdentifier: string | undefined;
         verified: boolean;
       }>((resolve, reject) => {
         onResult(resolve);
-        onReject(() => reject(new Error("Rejected")));
-        onSdkError((msg: string) => reject(new Error(msg)));
+        onReject(() => {
+          setStatus("error");
+          setError("Verification rejected by user");
+          reject(new Error("Rejected"));
+        });
+        onSdkError((msg: string) => {
+          setStatus("error");
+          setError(msg || "ZK Passport error");
+          reject(new Error(msg));
+        });
       });
 
       if (!result.verified) {

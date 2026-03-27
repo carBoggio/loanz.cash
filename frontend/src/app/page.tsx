@@ -11,7 +11,7 @@ export default function Home() {
         <span className="text-orange-400">BTC</span> insurance
       </h1>
       <p className="mb-12 max-w-2xl text-center text-lg text-gray-400">
-        SatoshiLoan is a cross-chain lending protocol. Deposit USDC on BSC,
+        Loanz.cash is a cross-chain lending protocol. Deposit USDC on BSC,
         get a loan backed by RBTC insurance on Rootstock. Earn yield on idle
         funds. No liquidation risk for borrowers.
       </p>
